@@ -12,6 +12,9 @@ func NewRouter(uc usecase.UserTxUsecase) *gin.Engine {
 	api := r.Group("/api")
 	{
 		api.POST("/users", handler.CreateUserHandler())
+
+		tx := api.Group("/transactions")
+		tx.POST("/credit", handler.CreditHandler())
 	}
 
 	return r
