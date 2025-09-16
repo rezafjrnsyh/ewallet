@@ -39,6 +39,16 @@ func (u *userTxEwalletUsecase) Credit(ctx context.Context, userID int64, amountC
 	return u.repo.Credit(ctx, userID, amountC)
 }
 
+// Debit implements usecase.UserTxUsecase.
+func (u *userTxEwalletUsecase) Debit(ctx context.Context, userID int64, amountC int64) (int64, int64, error) {
+
+	if amountC <= 0 {
+		return 0, 0, domain.ErrInvalidAmount
+	}
+	u.log.Printf("[usecase.debit] user=%d amountC=%d", userID, amountC)
+	return u.repo.Debit(ctx, userID, amountC)
+}
+
 func NewUserTxEwalletUC(repo repository.UserTxRepository,
 	log *log.Logger) usecase.UserTxUsecase {
 	return &userTxEwalletUsecase{
